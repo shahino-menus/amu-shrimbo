@@ -320,21 +320,26 @@ function loadMenu(){
 }
 let MENU=loadMenu();
 const FIREBASE_CONFIG={apiKey:"AIzaSyAVAislyGdJLn1jeRHjZ6UZAoQdIj0-VfU",authDomain:"amu-shrimbo.firebaseapp.com",projectId:"amu-shrimbo",storageBucket:"amu-shrimbo.firebasestorage.app",messagingSenderId:"751293590743",appId:"1:751293590743:web:f8e528885fbb3108451492"};
-const PUB_TOKEN="ce1bd43e25986ab637852a7ca7bb4904";
+const MENU_ID='amu-shrimbo';
+let pubProof='';
+async function derivePubProof(pin){const enc=new TextEncoder();const key=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('shahino-menu-v2:'+MENU_ID),iterations:210000,hash:'SHA-256'},key,256);return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function verifyPin(pin){pin=String(pin||'').trim();if(pin.length<8)return false;try{pubProof=await derivePubProof(pin);if(!db||!auth||!await ensureAnon()){pubProof='';return false}await db.collection('publishProofs').doc(MENU_ID).set({pub:pubProof,uid:auth.currentUser.uid,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});return true}catch(e){pubProof='';return false}}
 let db=null,auth=null,panelUnlocked=false,knownImgNames=new Set();
 try{if(window.firebase){firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore();auth=firebase.auth()}}catch(e){}
 function isAdmin(){return panelUnlocked}
 async function ensureAnon(){if(!auth)return false;if(auth.currentUser)return true;try{await auth.signInAnonymously();return true}catch(e){return false}}
 function menuForOnline(){return MENU.map(s=>({id:s.id,name:s.name,note:s.note||"",items:s.items.map(it=>{const c={...it};delete c.img;return c})}))}
 async function publishOnline(silent){
-  if(!db||!panelUnlocked)return false;
+  if(!db||!panelUnlocked||!pubProof)return false;
   try{
-    if(!await ensureAnon())throw new Error("auth");
-    await db.collection("menus").doc("amu-shrimbo").set({json:JSON.stringify(menuForOnline()),pub:PUB_TOKEN,updatedAt:Date.now()});
+    if(!await ensureAnon())throw new Error('auth');
+    const now=firebase.firestore.FieldValue.serverTimestamp();
     const batch=db.batch();
-    MENU.forEach(s=>s.items.forEach(it=>{const ref=db.collection("menuImages").doc(encodeURIComponent(it.n));if(it.img){batch.set(ref,{name:it.n,img:it.img,pub:PUB_TOKEN,updatedAt:Date.now()});knownImgNames.add(it.n)}else if(knownImgNames.has(it.n)){batch.delete(ref);knownImgNames.delete(it.n)}}));
+    batch.set(db.collection('publishProofs').doc(MENU_ID),{pub:pubProof,uid:auth.currentUser.uid,updatedAt:now});
+    batch.set(db.collection('menus').doc(MENU_ID),{json:JSON.stringify(menuForOnline()),updatedAt:now});
+    MENU.forEach(s=>s.items.forEach(it=>{const ref=db.collection('menuImages').doc(encodeURIComponent(it.n));if(it.img){batch.set(ref,{name:it.n,img:it.img,updatedAt:now});knownImgNames.add(it.n)}else if(knownImgNames.has(it.n)){batch.set(ref,{name:it.n,img:'',deleted:true,updatedAt:now});knownImgNames.delete(it.n)}}));
     await batch.commit();
-    try{localStorage.removeItem("amu_pending_publish")}catch(e){}
+    try{localStorage.removeItem('amu_pending_publish')}catch(e){}
     if(!silent)toast("تم النشر أونلاين — ظاهر للعملاء الآن");
     return true;
   }catch(e){if(!silent)toast("تعذر النشر أونلاين — جرّب تاني");return false}
@@ -487,7 +492,7 @@ $("search").addEventListener("input",e=>{
   });
   $("noresult").style.display=any?"none":"block";
 });
-const ADMIN_PIN="2468";
+
 let adminEdit=null;
 let adminImgData="";
 function setAdminImg(v){adminImgData=v||"";const pv=$("adminImgPreview");if(adminImgData){pv.src=adminImgData;pv.style.display="block";$("adminImgClear").style.display="inline-block"}else{pv.removeAttribute("src");pv.style.display="none";$("adminImgClear").style.display="none"}}
@@ -520,8 +525,8 @@ function renderAdmin(){
   });
 }
 $("openAdmin").onclick=()=>{$("adminOverlay").classList.add("open")};
-$("adminLoginBtn").onclick=()=>{
-  if($("adminPin").value!==ADMIN_PIN){toast("رمز الدخول غير صحيح");return}
+$("adminLoginBtn").onclick=async()=>{
+  if(!await verifyPin($("adminPin").value)){toast("رمز الدخول غير صحيح");return}
   panelUnlocked=true;
   $("adminLogin").style.display="none";$("adminPanel").style.display="block";renderAdmin();updateAdminAuthUI();
   ensureAnon().then(()=>{let pend=false;try{pend=localStorage.getItem("amu_pending_publish")==="1"}catch(e){}if(pend)publishOnline(false)});
