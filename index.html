@@ -109,6 +109,7 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
 .admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .admin-tools button,.admin-tools label{border:1.5px solid var(--gold);background:transparent;color:var(--gold2);border-radius:999px;padding:9px 16px;font-family:inherit;font-weight:800;cursor:pointer;font-size:14px}
 .version{font-size:12px;color:var(--muted);opacity:.85}
+.offers-sec{margin:14px 0 4px}.offers-grid{display:grid;gap:12px}.offer-card{display:grid;grid-template-columns:132px 1fr;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(245,168,0,.35);border-radius:18px;padding:10px;align-items:center}.offer-img{width:132px;height:190px;object-fit:cover;border-radius:14px;background:#07182e}.offer-card h3{color:var(--gold2);font-size:20px;margin:0 0 6px}.offer-card p{color:#dbe7f5;line-height:1.7;margin:0 0 8px}.offer-price{font-weight:900;color:#fff;font-size:18px}.offer-actions{margin-top:10px}.offer-admin{border:1px solid rgba(245,168,0,.35);border-radius:16px;padding:12px;margin-bottom:14px;background:rgba(255,255,255,.04)}.offer-admin h3{color:var(--gold2);margin:0 0 10px}.offer-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px;margin-top:8px}.offer-thumb{width:54px;height:54px;object-fit:cover;border-radius:10px}@media(max-width:560px){.offer-card{grid-template-columns:112px 1fr}.offer-img{width:112px;height:164px}}
 </style>
 </head>
 <body>
@@ -132,6 +133,8 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
     </div>
     <img class="food" src="assets/food.jpg?v=11" alt="أطباق عمو شريمبو البحرية">
   </header>
+
+  <section class="offers-sec" id="offersSec" style="display:none"><div class="sec-title"><h2>🔥 العروض</h2><div class="rule"></div></div><div class="offers-grid" id="offersGrid"></div></section>
 
   <div class="searchbar">
     <input id="search" type="search" placeholder="ابحث عن طبق… مثال: جمبري، صينية، باستا">
@@ -214,6 +217,25 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
         <span id="adminAuthState" style="font-size:14px;font-weight:700">النشر الأونلاين جاهز — أي حفظ يظهر للعملاء</span>
         <button type="button" class="closebtn" id="adminPublish">نشر التعديلات أونلاين</button>
+      </div>
+      <div class="offer-admin">
+        <h3>العروض</h3>
+        <div class="admin-form">
+          <input id="offerTitle" placeholder="عنوان العرض">
+          <textarea id="offerDesc" rows="2" placeholder="تفاصيل العرض (اختياري)"></textarea>
+          <input id="offerPrice" inputmode="decimal" placeholder="سعر العرض بالريال (اختياري)">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <label for="offerImgFile" style="border:1.5px solid var(--gold);color:var(--gold2);border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:14px">إرفاق صورة العرض</label>
+            <input id="offerImgFile" type="file" accept="image/*" style="display:none">
+            <img id="offerImgPreview" class="admin-imgprev" alt="معاينة صورة العرض">
+            <button type="button" class="closebtn" id="offerImgClear" style="display:none">حذف الصورة</button>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-gold" id="offerSave" style="flex:1">إضافة عرض</button>
+            <button class="closebtn" id="offerNew">عرض جديد</button>
+          </div>
+        </div>
+        <div id="offerList"></div>
       </div>
       <div class="admin-form">
         <select id="adminCat"></select>
@@ -319,6 +341,17 @@ function loadMenu(){
   return JSON.parse(JSON.stringify(DEFAULT_MENU));
 }
 let MENU=loadMenu();
+const OFFERS_KEY="amu_offers_v1",OFFER_IMAGES_KEY="amu_offer_images_v1";
+const DEFAULT_OFFERS=[{id:"amu-lunch-68",title:"وجبة غداء عمو",desc:"جمبري + رز + سلطة جرجير + كنز — عمو شريمبو معك في كل الأوقات",price:68,imgKey:"",imgUrl:"assets/offer-amu-lunch-68.jpg?v=1"}];
+function validOffers(a){return Array.isArray(a)&&a.every(o=>o&&o.id&&o.title)}
+function loadOffers(){try{const s=JSON.parse(localStorage.getItem(OFFERS_KEY)||"null");if(validOffers(s))return s}catch(e){}return JSON.parse(JSON.stringify(DEFAULT_OFFERS))}
+let OFFERS=loadOffers();let OFFER_IMAGES={};try{OFFER_IMAGES=JSON.parse(localStorage.getItem(OFFER_IMAGES_KEY)||"{}")}catch(e){OFFER_IMAGES={}}
+let knownOfferImgNames=new Set(Object.keys(OFFER_IMAGES));
+function offerImgKey(id){return "__offer__:"+id}
+function offerImg(o){return (o.imgKey&&OFFER_IMAGES[o.imgKey])||o.imgUrl||""}
+function offersForOnline(){return OFFERS.map(o=>({id:o.id,title:o.title,desc:o.desc||"",price:(o.price===""||o.price==null?null:Number(o.price)),imgKey:o.imgKey||"",imgUrl:o.imgUrl||""}))}
+function saveOffersLocal(){try{localStorage.setItem(OFFERS_KEY,JSON.stringify(OFFERS));localStorage.setItem(OFFER_IMAGES_KEY,JSON.stringify(OFFER_IMAGES))}catch(e){}}
+function escOffer(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const FIREBASE_CONFIG={apiKey:"AIzaSyAVAislyGdJLn1jeRHjZ6UZAoQdIj0-VfU",authDomain:"amu-shrimbo.firebaseapp.com",projectId:"amu-shrimbo",storageBucket:"amu-shrimbo.firebasestorage.app",messagingSenderId:"751293590743",appId:"1:751293590743:web:f8e528885fbb3108451492"};
 const MENU_ID='amu-shrimbo';
 let pubProof='';
@@ -336,8 +369,9 @@ async function publishOnline(silent){
     const now=firebase.firestore.FieldValue.serverTimestamp();
     const batch=db.batch();
     batch.set(db.collection('publishProofs').doc(MENU_ID),{pub:pubProof,uid:auth.currentUser.uid,updatedAt:now});
-    batch.set(db.collection('menus').doc(MENU_ID),{json:JSON.stringify(menuForOnline()),updatedAt:now});
+    batch.set(db.collection('menus').doc(MENU_ID),{json:JSON.stringify(menuForOnline()),offersJson:JSON.stringify(offersForOnline()),updatedAt:now});
     MENU.forEach(s=>s.items.forEach(it=>{const ref=db.collection('menuImages').doc(encodeURIComponent(it.n));if(it.img){batch.set(ref,{name:it.n,img:it.img,updatedAt:now});knownImgNames.add(it.n)}else if(knownImgNames.has(it.n)){batch.set(ref,{name:it.n,img:'',deleted:true,updatedAt:now});knownImgNames.delete(it.n)}}));
+    Object.keys(OFFER_IMAGES).forEach(k=>{batch.set(db.collection('menuImages').doc(encodeURIComponent(k)),{name:k,img:OFFER_IMAGES[k],updatedAt:now});knownOfferImgNames.add(k)});knownOfferImgNames.forEach(k=>{if(!OFFER_IMAGES[k])batch.set(db.collection('menuImages').doc(encodeURIComponent(k)),{name:k,img:'',deleted:true,updatedAt:now})});
     await batch.commit();
     try{localStorage.removeItem('amu_pending_publish')}catch(e){}
     if(!silent)toast("تم النشر أونلاين — ظاهر للعملاء الآن");
@@ -351,12 +385,13 @@ async function loadOnline(){
     if(!snap.exists)return;
     const data=JSON.parse(snap.data().json||"null");
     if(!validMenu(data))return;
+    const off=JSON.parse(snap.data().offersJson||"null");if(validOffers(off))OFFERS=off;
     const imgs=await db.collection("menuImages").get();
-    const map={};imgs.forEach(d=>{const v=d.data();if(v&&v.name&&v.img){map[v.name]=v.img;knownImgNames.add(v.name)}});
+    const map={};imgs.forEach(d=>{const v=d.data();if(v&&v.name&&v.img){if(v.name.startsWith("__offer__:")){OFFER_IMAGES[v.name]=v.img;knownOfferImgNames.add(v.name)}else{map[v.name]=v.img;knownImgNames.add(v.name)}}});
     data.forEach(s=>s.items.forEach(it=>{if(map[it.n])it.img=map[it.n]}));
     data.sort((a,b)=>{const ia=MENU_ORDER.indexOf(a.id),ib=MENU_ORDER.indexOf(b.id);return (ia<0?99:ia)-(ib<0?99:ib)});
-    MENU=data;try{localStorage.setItem(MENU_KEY,JSON.stringify(MENU))}catch(e){}
-    rebuildAll();pruneCart();renderCats();renderMenu();
+    MENU=data;try{localStorage.setItem(MENU_KEY,JSON.stringify(MENU))}catch(e){}saveOffersLocal();
+    rebuildAll();pruneCart();renderCats();renderOffers();renderMenu();
     if(document.getElementById("adminPanel").style.display==="block")renderAdmin();
   }catch(e){}
 }
@@ -366,7 +401,7 @@ function updateAdminAuthUI(){
 }
 
 let ALL={};
-function rebuildAll(){ALL={};MENU.forEach(s=>s.items.forEach(it=>ALL[it.n]=it))}
+function rebuildAll(){ALL={};MENU.forEach(s=>s.items.forEach(it=>ALL[it.n]=it));OFFERS.forEach(o=>{if(o.price!=null&&o.price!=="")ALL[o.title]={n:o.title,d:o.desc||"",p:Number(o.price),offer:true}})}
 rebuildAll();
 let cart={}; try{cart=JSON.parse(localStorage.getItem("amu_cart")||"{}")}catch(e){}
 function pruneCart(){Object.keys(cart).forEach(k=>{if(!ALL[k.split("|")[0]])delete cart[k]})}
@@ -380,6 +415,8 @@ function qtyOf(n){let q=0;Object.keys(cart).forEach(k=>{if(k===n||k.startsWith(n
 function saveCart(){localStorage.setItem("amu_cart",JSON.stringify(cart))}
 function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",1800)}
 
+function renderOffers(){const sec=$("offersSec"),grid=$("offersGrid");if(!sec||!grid)return;const list=OFFERS.filter(o=>o&&o.title);if(!list.length){sec.style.display="none";grid.innerHTML="";return}sec.style.display="block";grid.innerHTML=list.map(o=>{const img=offerImg(o);const price=(o.price===""||o.price==null)?"":`<div class="offer-price">${Number(o.price)} ريال</div>`;const btn=(o.price===""||o.price==null)?"":`<div class="offer-actions"><button class="addbtn" data-offer-add="${escOffer(o.id)}">+ أضف العرض</button></div>`;return `<article class="offer-card">${img?`<img class="offer-img" src="${escOffer(img)}" alt="${escOffer(o.title)}" loading="lazy" onerror="this.remove()">`:""}<div><h3>${escOffer(o.title)}</h3>${o.desc?`<p>${escOffer(o.desc)}</p>`:""}${price}${btn}</div></article>`}).join("");document.querySelectorAll("[data-offer-add]").forEach(b=>b.onclick=()=>addOffer(b.dataset.offerAdd))}
+function addOffer(id){const o=OFFERS.find(x=>x.id===id);if(!o||o.price==null)return;rebuildAll();cart[o.title]=(cart[o.title]||0)+1;saveCart();renderOffers();renderMenu();toast("أُضيف العرض: "+o.title)}
 function renderCats(){
   $("cats").innerHTML=MENU.map(s=>`<button class="catbtn" data-cat="${s.id}">${s.name}</button>`).join("");
   document.querySelectorAll(".catbtn").forEach(b=>b.onclick=()=>{
@@ -505,13 +542,21 @@ $("adminImgFile").addEventListener("change",e=>{
   im.onerror=()=>{URL.revokeObjectURL(url);toast("تعذر قراءة الصورة")};
   im.src=url;
 });
-function saveMenu(){try{localStorage.setItem(MENU_KEY,JSON.stringify(MENU))}catch(e){toast("مساحة الحفظ ممتلئة — جرّب صورة أصغر أو صدّر المنيو");return}rebuildAll();pruneCart();saveCart();renderCats();renderMenu();renderAdmin();try{localStorage.setItem("amu_pending_publish","1")}catch(e){}if(panelUnlocked)publishOnline(false)}
+function saveMenu(){try{localStorage.setItem(MENU_KEY,JSON.stringify(MENU))}catch(e){toast("مساحة الحفظ ممتلئة — جرّب صورة أصغر أو صدّر المنيو");return}saveOffersLocal();rebuildAll();pruneCart();saveCart();renderCats();renderOffers();renderMenu();renderAdmin();try{localStorage.setItem("amu_pending_publish","1")}catch(e){}if(panelUnlocked)publishOnline(false)}
 function adminCatOptions(){
   $("adminCat").innerHTML=MENU.map(s=>`<option value="${s.id}">${s.name}</option>`).join("");
 }
 function clearAdminForm(){adminEdit=null;$("adminName").value="";$("adminDesc").value="";$("adminPrice").value="";$("adminCal").value="";$("adminSauce").value="";$("adminToday").checked=false;$("adminHot").checked=false;$("adminImgUrl").value="";$("adminImgFile").value="";setAdminImg("")}
+let offerEditId=null,offerImgData="",offerImgCleared=false;
+function showOfferPreview(src){const pv=$("offerImgPreview");if(src){pv.src=src;pv.style.display="block";$("offerImgClear").style.display="inline-block"}else{pv.removeAttribute("src");pv.style.display="none";$("offerImgClear").style.display="none"}}
+function clearOfferForm(){offerEditId=null;offerImgData="";offerImgCleared=false;$("offerTitle").value="";$("offerDesc").value="";$("offerPrice").value="";$("offerImgFile").value="";showOfferPreview("");$("offerSave").textContent="إضافة عرض"}
+function renderAdminOffers(){const box=$("offerList");if(!box)return;box.innerHTML=OFFERS.length?OFFERS.map(o=>{const img=offerImg(o);return `<div class="offer-row"><div style="display:flex;gap:10px;align-items:center">${img?`<img class="offer-thumb" src="${escOffer(img)}" alt="">`:""}<div><b>${escOffer(o.title)}</b><div style="font-size:13px;color:var(--muted)">${o.price==null?"بدون سعر":Number(o.price)+" ريال"}</div></div></div><div class="admin-actions"><button data-oedit="${escOffer(o.id)}">تعديل</button><button class="danger" data-odel="${escOffer(o.id)}">حذف</button></div></div>`}).join(""):`<div style="font-size:14px;color:var(--muted);margin-top:8px">لا توجد عروض بعد.</div>`;document.querySelectorAll("[data-oedit]").forEach(b=>b.onclick=()=>{const o=OFFERS.find(x=>x.id===b.dataset.oedit);if(!o)return;offerEditId=o.id;offerImgData="";offerImgCleared=false;$("offerTitle").value=o.title;$("offerDesc").value=o.desc||"";$("offerPrice").value=o.price==null?"":o.price;$("offerImgFile").value="";showOfferPreview(offerImg(o));$("offerSave").textContent="حفظ العرض";$("offerTitle").focus()});document.querySelectorAll("[data-odel]").forEach(b=>b.onclick=()=>{const o=OFFERS.find(x=>x.id===b.dataset.odel);if(!o||!confirm("حذف عرض: "+o.title+"؟"))return;if(o.imgKey)delete OFFER_IMAGES[o.imgKey];OFFERS=OFFERS.filter(x=>x.id!==o.id);clearOfferForm();saveMenu();toast("تم حذف العرض")})}
+$("offerImgClear").onclick=()=>{$("offerImgFile").value="";offerImgData="";offerImgCleared=true;showOfferPreview("")};
+$("offerImgFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);const im=new Image();im.onload=()=>{const max=760;const sc=Math.min(1,max/Math.max(im.width,im.height));const cv=document.createElement("canvas");cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(url);offerImgData=cv.toDataURL("image/jpeg",.8);offerImgCleared=false;showOfferPreview(offerImgData)};im.onerror=()=>{URL.revokeObjectURL(url);toast("تعذر قراءة الصورة")};im.src=url});
+$("offerNew").onclick=()=>clearOfferForm();
+$("offerSave").onclick=()=>{const title=$("offerTitle").value.trim();if(!title){toast("اكتب عنوان العرض");return}const pv=$("offerPrice").value.trim();const price=pv===""?null:Number(pv);if(pv!==""&&(!isFinite(price)||price<0)){toast("سعر العرض غير صحيح");return}const id=offerEditId||("offer-"+Date.now().toString(36));const old=OFFERS.find(x=>x.id===id);let imgKey=old?old.imgKey||"":"",imgUrl=old?old.imgUrl||"":"";if(offerImgData){imgKey=offerImgKey(id);OFFER_IMAGES[imgKey]=offerImgData;imgUrl=""}else if(offerImgCleared){if(imgKey)delete OFFER_IMAGES[imgKey];imgKey="";imgUrl=""}const o={id,title,desc:$("offerDesc").value.trim(),price,imgKey,imgUrl};if(old)OFFERS=OFFERS.map(x=>x.id===id?o:x);else OFFERS.unshift(o);clearOfferForm();saveMenu();toast("تم حفظ العرض")};
 function renderAdmin(){
-  adminCatOptions();
+  adminCatOptions();renderAdminOffers();
   $("adminList").innerHTML=MENU.map(s=>`<div><b style="color:var(--gold2)">${s.name}</b><div class="admin-grid" style="margin-top:8px">${s.items.map((it,i)=>`<div class="admin-row"><div>${it.img?`<img class="admin-thumb" src="${it.img}" alt="">`:""}<b>${it.n}</b><small>${it.p===null?"سعر اليوم":it.p+" ريال"}${it.c?" — "+it.c+" سعرة":""}</small></div><div class="admin-actions"><button data-aedit="${s.id}:${i}">تعديل</button><button class="danger" data-adel="${s.id}:${i}">حذف</button></div></div>`).join("")}</div></div>`).join("");
   document.querySelectorAll("[data-aedit]").forEach(b=>b.onclick=()=>{
     const[cid,idx]=b.dataset.aedit.split(":");const s=MENU.find(x=>x.id===cid);const it=s.items[+idx];adminEdit={cid,idx:+idx};
@@ -561,7 +606,7 @@ let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").style.display="inline-block"});
 $("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").style.display="none"}};
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
-renderCats();renderMenu();loadOnline();
+renderCats();renderOffers();renderMenu();loadOnline();
 </script>
 <!-- shahino-visitor-counter -->
 <div id="shahino-vc" style="text-align:center;margin:22px auto 100px;font-family:inherit"><span style="display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;border:1.5px solid rgba(128,128,128,.45);background:rgba(128,128,128,.12);font-weight:700;font-size:15px">👁 عدد الزوار: <b id="shahino-vc-num">…</b></span></div>
