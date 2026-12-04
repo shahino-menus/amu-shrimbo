@@ -1,4 +1,4 @@
-const CACHE = "amu-shrimbo-v17";
+const CACHE = "amu-shrimbo-v18";
 const ASSETS = ["./", "index.html", "manifest.json", "assets/logo.png?v=8", "assets/food.jpg?v=11", "assets/offer-amu-lunch-68.jpg?v=1", "assets/icon-192.png?v=8", "assets/icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
