@@ -7,8 +7,8 @@
 <meta name="description" content="منيو مطعم عمو شريمبو للمأكولات البحرية في خميس مشيط — صواني، أكياس سي فود، طواجن، باستا وشوربات. اطلب عبر واتساب 0594030858">
 <meta name="theme-color" content="#0a4d8c">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="assets/icon-192.png?v=9">
-<link rel="apple-touch-icon" href="assets/icon-180.png?v=9">
+<link rel="icon" href="assets/icon-192.png?v=12">
+<link rel="apple-touch-icon" href="assets/icon-180.png?v=12">
 <style>
 :root{--navy:#0a4d8c;--navy2:#0d6fb8;--navy3:#06325e;--gold:#f5a800;--gold2:#ffc21c;--orange:#f26722;--red:#e30613;--cream:#fff6e3;--muted:#cfe8f7;--card:rgba(255,255,255,.08);--line:rgba(245,168,0,.5)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -111,11 +111,44 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
 .version{font-size:12px;color:var(--muted);opacity:.85}
 .offers-sec{margin:14px 0 4px}.offers-grid{display:grid;gap:12px}.offer-card{display:grid;grid-template-columns:132px 1fr;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(245,168,0,.35);border-radius:18px;padding:10px;align-items:center}.offer-img{width:132px;height:190px;object-fit:cover;border-radius:14px;background:#07182e}.offer-card h3{color:var(--gold2);font-size:20px;margin:0 0 6px}.offer-card p{color:#dbe7f5;line-height:1.7;margin:0 0 8px}.offer-price{font-weight:900;color:#fff;font-size:18px}.offer-actions{margin-top:10px}.offer-admin{border:1px solid rgba(245,168,0,.35);border-radius:16px;padding:12px;margin-bottom:14px;background:rgba(255,255,255,.04)}.offer-admin h3{color:var(--gold2);margin:0 0 10px}.offer-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px;margin-top:8px}.offer-thumb{width:54px;height:54px;object-fit:cover;border-radius:10px}@media(max-width:560px){.offer-card{grid-template-columns:112px 1fr}.offer-img{width:112px;height:164px}}
 </style>
-</head>
+<style>
+body{background:#fff7ea!important;color:#12324f!important}
+.trial-strip{background:#f26722;color:#fff;text-align:center;padding:7px;font-weight:800;font-size:13px}
+.quicknav{display:flex;gap:8px;justify-content:center;padding:10px 0 0;flex-wrap:wrap}
+.quicknav a{background:#06325e;color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px}
+.hero{background:#06325e;border-radius:26px;padding:20px!important;grid-template-columns:1fr!important;text-align:right;margin-top:12px}
+.hero .logo{width:86px;background:#fff;border-radius:50%;padding:6px}
+.hero h1{font-size:36px!important;color:#ffc21c!important}
+.slogan{font-size:19px!important}
+.food{height:280px!important;object-fit:cover;border-radius:20px!important;border:none!important}
+.chip{background:rgba(255,255,255,.12)!important}
+.idstrip{background:#071c30;color:#ffc21c;text-align:center;padding:10px;font-weight:900;letter-spacing:1px;border-radius:0 0 18px 18px;margin-top:-8px}
+.searchbar{background:rgba(255,247,234,.97)!important}
+.catbtn{background:#fff!important;color:#06325e!important;border-color:#f5a800!important}
+.catbtn.active{background:#f26722!important;color:#fff!important;border-color:#f26722!important}
+.sec-title h2{color:#06325e!important;font-size:24px!important}
+.sec-note{color:#5b7186!important}
+.card{background:#fff!important;border:1.5px solid #ffe1b3!important;border-bottom:5px solid #f26722!important;border-radius:20px!important;flex-direction:column!important;align-items:stretch!important;padding:0!important;overflow:hidden;box-shadow:0 6px 18px rgba(6,50,94,.10)}
+.card-imgwrap{width:100%!important;height:180px!important;border:none!important;border-radius:0!important;background:linear-gradient(135deg,#0d6fb8,#06325e)!important;font-size:72px!important;cursor:pointer}
+.card-text{padding:12px 14px 2px}
+.card h3{color:#06325e!important;font-size:19px!important}
+.card p{color:#5b7186!important;font-size:14px!important}
+.card-actions{padding:8px 14px 14px;min-width:0!important}
+.pill-cal{color:#5b7186!important;border-color:#ffd9a8!important}
+.ordercta,.visitbox{background:#06325e;color:#fff;border-radius:22px;padding:22px 18px;text-align:center;margin:22px 0}
+.ordercta h2,.visitbox h2{color:#ffc21c;margin-bottom:8px}
+.ordercta p,.visitbox p{color:#dbeafe;line-height:1.9;margin-bottom:14px}
+.visitbox a{color:#ffc21c;font-weight:800}
+.trialfoot{text-align:center;color:#5b7186;padding:8px 0 20px;font-size:13px}
+#imgFull{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;display:none;align-items:center;justify-content:center}
+#imgFull img{max-width:94vw;max-height:88vh;border-radius:16px}
+#imgFull button{position:absolute;top:16px;inset-inline-end:16px;width:44px;height:44px;border-radius:50%;border:none;background:#f26722;color:#fff;font-size:22px;cursor:pointer}
+#itemCount{font-weight:800;color:#5b7186;margin:6px 2px 0}
+</style></head>
 <body>
-<div class="wrap">
+<div class="wrap"><nav class="quicknav"><a href="#menu">المنيو</a><a href="#visit">زورونا</a><a href="https://wa.me/966594030858" target="_blank" rel="noopener">اطلب الآن</a></nav>
   <header class="hero">
-    <img class="logo" src="assets/logo.png?v=9" alt="لوجو عمو شريمبو">
+    <img class="logo" src="assets/logo.png?v=12" alt="لوجو عمو شريمبو">
     <div class="hero-text">
     <h1>عمو شريمبو</h1>
     <div class="en">Amu Shrimbo</div>
@@ -131,12 +164,12 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
       <button class="btn btn-ghost" id="installBtn" style="display:none">تثبيت التطبيق</button>
     </div>
     </div>
-    <img class="food" src="assets/food.jpg?v=11" alt="أطباق عمو شريمبو البحرية">
-  </header>
+    <img class="food" src="assets/food.jpg?v=12" alt="أطباق عمو شريمبو البحرية">
+  </header><div class="idstrip">AMU SHRIMBO · عمو شريمبو</div>
 
   <section class="offers-sec" id="offersSec" style="display:none"><div class="sec-title"><h2>🔥 العروض</h2><div class="rule"></div></div><div class="offers-grid" id="offersGrid"></div></section>
 
-  <div class="searchbar">
+  <div class="searchbar"><div id="itemCount"></div>
     <input id="search" type="search" placeholder="ابحث عن طبق… مثال: جمبري، صينية، باستا">
     <nav class="cats" id="cats"></nav>
   </div>
@@ -610,7 +643,14 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch
 renderCats();renderOffers();renderMenu();loadOnline();
 </script>
 <!-- shahino-visitor-order-counters -->
-<div id="shahino-counters" style="text-align:center;margin:22px auto 100px;font-family:inherit;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;border:1.5px solid rgba(128,128,128,.45);background:rgba(128,128,128,.12);font-weight:700;font-size:15px">👁 عدد الزوار: <b id="shahino-vc-num">…</b></span><span style="display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;border:1.5px solid rgba(128,128,128,.45);background:rgba(128,128,128,.12);font-weight:700;font-size:15px">🧾 عدد الطلبات: <b id="shahino-oc-num">0</b></span></div>
+<section class="ordercta"><h2>اختَر هنا. واطلب واتساب.</h2><p>القائمة والأسعار بين يديك، وأكمل طلبك مباشرة من السلة عبر واتساب بدون عمولات تطبيقات التوصيل.</p><a class="btn btn-gold" href="https://wa.me/966594030858" target="_blank" rel="noopener">اطلب واتساب</a></section>
+<section class="visitbox" id="visit"><h2>زورونا</h2><p>عمو شريمبو — خميس مشيط، شارع 60، مقابل مستوصف الأسرة</p><p><a href="https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%85%D9%88+%D8%B4%D8%B1%D9%8A%D9%85%D8%A8%D9%88+%D8%AE%D9%85%D9%8A%D8%B3+%D9%85%D8%B4%D9%8A%D8%B7" target="_blank" rel="noopener">افتح قوقل ماب</a> · <a href="tel:+966594030858">0594 030 858</a> · <a href="https://wa.me/966594030858" target="_blank" rel="noopener">واتساب المطعم</a></p></section>
+<div class="trialfoot">نموذج عرض قابل للتطوير حسب احتياجات المطعم · <a href="#top">الرئيسية</a></div><div id="imgFull"><button onclick="document.getElementById('imgFull').style.display='none'">×</button><img alt="صورة الصنف"></div>
+<script>
+function refreshCount(){var n=[...document.querySelectorAll('.card')].filter(c=>c.style.display!=='none').length;var el=document.getElementById('itemCount');if(el)el.textContent=n+' صنف';}
+document.addEventListener('click',function(e){var img=e.target.closest('.card-imgwrap img');if(img){var f=document.getElementById('imgFull');f.querySelector('img').src=img.src;f.style.display='flex';}});
+setInterval(refreshCount,600);refreshCount();
+</script><div id="shahino-counters" style="text-align:center;margin:22px auto 100px;font-family:inherit;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;border:1.5px solid rgba(128,128,128,.45);background:rgba(128,128,128,.12);font-weight:700;font-size:15px">👁 عدد الزوار: <b id="shahino-vc-num">…</b></span><span style="display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;border:1.5px solid rgba(128,128,128,.45);background:rgba(128,128,128,.12);font-weight:700;font-size:15px">🧾 عدد الطلبات: <b id="shahino-oc-num">0</b></span></div>
 <script>(function(){if(location.protocol.indexOf('http')!==0)return;var K='shahino-vc-amu-shrimbo',c=false,ordersKey='shahino-apps-2026-amu-shrimbo-orders';function setNum(id,v){var el=document.getElementById(id);if(el)el.textContent=Number(v||0).toLocaleString('en-US')}try{c=localStorage.getItem(K)==='1'}catch(e){}fetch('https://countapi.mileshilliard.com/api/v1/'+(c?'get':'hit')+'/shahino-apps-2026-amu-shrimbo').then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number'){setNum('shahino-vc-num',d.value);try{localStorage.setItem(K,'1')}catch(e){}}else{var el=document.getElementById('shahino-vc-num');if(el)el.textContent='—'}}).catch(function(){var el=document.getElementById('shahino-vc-num');if(el)el.textContent='—'});fetch('https://countapi.mileshilliard.com/api/v1/get/'+ordersKey).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')setNum('shahino-oc-num',d.value)}).catch(function(){});var orderBusy=false;window.shahinoRecordOrder=function(){if(orderBusy)return;orderBusy=true;fetch('https://countapi.mileshilliard.com/api/v1/hit/'+ordersKey,{keepalive:true}).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')setNum('shahino-oc-num',d.value)}).catch(function(){}).finally(function(){setTimeout(function(){orderBusy=false},3000)})};})();</script>
 </body>
 </html>
