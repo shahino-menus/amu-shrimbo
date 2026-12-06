@@ -248,6 +248,7 @@ body{background:#fff7ea!important;color:#12324f!important}
       </div>
     </div>
     <div id="adminPanel" style="display:none">
+      <div id="adminCounters" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><span style="display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1.5px solid rgba(128,128,128,.45);background:rgba(128,128,128,.12);font-weight:700">👁 عدد الزوار: <b id="admin-vc-num">…</b></span><span style="display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1.5px solid rgba(128,128,128,.45);background:rgba(128,128,128,.12);font-weight:700">🧾 عدد الطلبات: <b id="admin-oc-num">…</b></span></div>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
         <span id="adminAuthState" style="font-size:14px;font-weight:700">النشر الأونلاين جاهز — أي حفظ يظهر للعملاء</span>
         <button type="button" class="closebtn" id="adminPublish">نشر التعديلات أونلاين</button>
@@ -550,7 +551,7 @@ $("sendOrder").onclick=()=>{
   if(type==="توصيل")msg+=`\n📍 موقع العميل / العنوان: ${addr}`;
   if(notes)msg+=`\nملاحظات: ${notes}`;
   
-  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
+  try{window.shahinoRecordOrder&&window.shahinoRecordOrder()}catch(e){}window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
 };
 $("search").addEventListener("input",e=>{
   const q=e.target.value.trim();let any=false;
@@ -652,5 +653,6 @@ function refreshCount(){var n=[...document.querySelectorAll('.card')].filter(c=>
 document.addEventListener('click',function(e){var img=e.target.closest('.card-imgwrap img');if(img){var f=document.getElementById('imgFull');f.querySelector('img').src=img.src;f.style.display='flex';}});
 setInterval(refreshCount,600);refreshCount();
 </script>
+<script>(function(){if(location.protocol.indexOf('http')!==0)return;var K='shahino-vc-amu-shrimbo',ordersKey='shahino-apps-2026-amu-shrimbo-orders',c=false;function setNum(id,v){var el=document.getElementById(id);if(el)el.textContent=Number(v||0).toLocaleString('en-US')}try{c=localStorage.getItem(K)==='1'}catch(e){}fetch('https://countapi.mileshilliard.com/api/v1/'+(c?'get':'hit')+'/shahino-apps-2026-amu-shrimbo').then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number'){setNum('admin-vc-num',d.value);try{localStorage.setItem(K,'1')}catch(e){}}}).catch(function(){});function refreshOrders(){fetch('https://countapi.mileshilliard.com/api/v1/get/'+ordersKey).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')setNum('admin-oc-num',d.value)}).catch(function(){})}refreshOrders();setInterval(function(){var ap=document.getElementById('adminPanel');if(ap&&ap.style.display==='block')refreshOrders()},5000);var orderBusy=false;window.shahinoRecordOrder=function(){if(orderBusy)return;orderBusy=true;fetch('https://countapi.mileshilliard.com/api/v1/hit/'+ordersKey,{keepalive:true}).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')setNum('admin-oc-num',d.value)}).catch(function(){}).finally(function(){setTimeout(function(){orderBusy=false},3000)})};})();</script>
 </body>
 </html>
