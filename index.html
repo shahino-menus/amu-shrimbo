@@ -224,7 +224,30 @@ section{scroll-margin-top:84px}
 .version{font-size:12px;color:#9fb6cf;opacity:.85}
 
 </style>
-</head>
+<style>/* tablet-hero-fix-20261215 */
+@media(min-width:721px) and (max-width:1180px){
+ .hero,.sn-hero{min-height:auto!important;justify-content:flex-start!important;padding:96px 20px 104px!important}
+ .hero-wm,.sn-wm{width:min(400px,72vw)!important;opacity:.04!important}
+ .hero-logo,.sn-logo,.hero-full-logo{width:120px!important;height:120px!important}
+ .hero h1,.sn-hero h1,.hero-full h1{font-size:42px!important;line-height:1.25!important;margin-top:12px!important}
+ .hero-badge,.sn-badge{margin-top:14px!important}
+ .hero-sub,.sn-sub{font-size:15px!important;line-height:1.7!important;margin-top:8px!important}
+ .hero-actions,.sn-actions{margin-top:16px!important}
+ .hero-phone,.hero-branch,.hero-free,.sn-phone{margin-top:10px!important}
+ .sn-food{width:min(560px,86vw)!important;height:200px!important;margin-top:18px!important}
+ .hero-img2{width:min(380px,72vw)!important;margin-top:16px!important}
+ .hero-stats{margin-top:14px!important}
+ .hero-in{padding:92px 24px 104px!important;grid-template-columns:1fr 180px!important}
+}
+@media(min-width:721px) and (max-width:1180px) and (orientation:landscape) and (max-height:900px){
+ .hero,.sn-hero{padding:84px 20px 96px!important}
+ .hero-logo,.sn-logo,.hero-full-logo{width:104px!important;height:104px!important}
+ .hero h1,.sn-hero h1,.hero-full h1{font-size:38px!important}
+ .hero-wm,.sn-wm{width:min(340px,60vw)!important}
+ .sn-food{height:170px!important}
+ .hero-in{padding:84px 24px 96px!important}
+}
+</style></head>
 <body id="top">
 <header class="site-header" id="siteHeader"><div class="bar">
   <a class="brand" href="#top"><img src="assets/logo.png?v=12" alt="لوجو عمو شريمبو"><span><b>عمو شريمبو</b><span>AMU SHRIMBO</span></span></a>
