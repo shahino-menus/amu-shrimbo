@@ -115,12 +115,12 @@ section{scroll-margin-top:84px}
 .offers-sec{margin:4px 0 14px}
 .offers-grid{display:grid;gap:12px}
 .offer-card{display:grid;grid-template-columns:132px 1fr;gap:12px;background:#fff;border:1px solid #ffe1b3;border-radius:18px;padding:10px;align-items:center;box-shadow:0 6px 18px rgba(6,50,94,.08)}
-.offer-img{width:132px;height:190px;object-fit:cover;border-radius:14px;background:#07182e}
+.offer-img{width:132px;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:14px;background:#07182e}
 .offer-card h3{color:#06325e;font-size:20px;margin:0 0 6px}
 .offer-card p{color:#5b7186;line-height:1.7;margin:0 0 8px}
 .offer-price{font-weight:900;color:#f26722;font-size:18px}
 .offer-actions{margin-top:10px}
-@media(max-width:560px){.offer-card{grid-template-columns:112px 1fr}.offer-img{width:112px;height:164px}}
+@media(max-width:560px){.offer-card{grid-template-columns:112px 1fr}.offer-img{width:112px}}
 /* ---------- dark band ---------- */
 .band{background:#06182e;padding:46px 14px;text-align:center;position:relative;overflow:hidden}
 .band .wm{font-size:clamp(44px,11vw,104px);font-weight:900;color:rgba(255,255,255,.05);letter-spacing:2px;line-height:1;white-space:nowrap}
@@ -197,6 +197,12 @@ section{scroll-margin-top:84px}
 .empty{text-align:center;color:#cfe8f7;padding:22px 0;font-size:14.5px}
 .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#fff;color:#123;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;z-index:70;display:none;box-shadow:0 8px 22px rgba(0,0,0,.4)}
 .admin-note{color:#cfe8f7;font-size:13px;line-height:1.8;margin-bottom:12px}
+.panel-tabs{display:flex;gap:8px;margin:2px 0 16px;position:sticky;top:-18px;background:#0a4d8c;padding:14px 0 10px;z-index:5}
+.panel-tabs button{flex:1;border:1.5px solid var(--line);background:transparent;color:var(--cream);border-radius:999px;padding:11px 6px;font-family:inherit;font-weight:900;font-size:15px;cursor:pointer}
+.panel-tabs button.on{background:#f26722;border-color:#f26722;color:#fff}
+.img-hint{font-size:12.5px;color:#cfe8f7;line-height:1.7}
+.admin-imgprev.offer-prev{width:104px;height:130px;object-fit:cover}
+.admin-search{width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:#123;font-size:14.5px;font-family:inherit;margin-bottom:12px}
 .admin-grid{display:grid;gap:10px}
 .admin-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:12px;padding:10px}
 .admin-row b{color:#fff}.admin-row small{display:block;color:#cfe8f7;margin-top:3px}
@@ -436,6 +442,12 @@ section{scroll-margin-top:84px}
         <span id="adminAuthState" style="font-size:14px;font-weight:700">النشر الأونلاين جاهز — أي حفظ يظهر للعملاء</span>
         <button type="button" class="closebtn" id="adminPublish">نشر التعديلات أونلاين</button>
       </div>
+      <div class="panel-tabs">
+        <button type="button" data-ptab="Items" class="on">🍽️ الأصناف</button>
+        <button type="button" data-ptab="Offers">🎁 العروض</button>
+        <button type="button" data-ptab="Tools">🛠️ أدوات</button>
+      </div>
+      <div class="panel-page" id="pageOffers" style="display:none">
       <div class="offer-admin">
         <h3>العروض</h3>
         <div class="admin-form">
@@ -445,9 +457,10 @@ section{scroll-margin-top:84px}
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
             <label for="offerImgFile" style="border:1.5px solid var(--gold);color:var(--gold2);border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:14px">إرفاق صورة العرض</label>
             <input id="offerImgFile" type="file" accept="image/*" style="display:none">
-            <img id="offerImgPreview" class="admin-imgprev" alt="معاينة صورة العرض">
+            <img id="offerImgPreview" class="admin-imgprev offer-prev" alt="معاينة صورة العرض">
             <button type="button" class="closebtn" id="offerImgClear" style="display:none">حذف الصورة</button>
           </div>
+          <div class="img-hint">📐 مقاس صورة العرض 4:5 طولي — أي صورة ترفعها بتتقص وتتظبط تلقائيًا على المقاس ده، والمعاينة اللي فوق دي شكلها النهائي في المنيو.</div>
           <div style="display:flex;gap:10px">
             <button class="btn btn-gold" id="offerSave" style="flex:1">إضافة عرض</button>
             <button class="closebtn" id="offerNew">عرض جديد</button>
@@ -455,6 +468,8 @@ section{scroll-margin-top:84px}
         </div>
         <div id="offerList"></div>
       </div>
+      </div>
+      <div class="panel-page" id="pageItems">
       <div class="admin-form">
         <select id="adminCat"></select>
         <input id="adminName" placeholder="اسم الصنف">
@@ -468,6 +483,7 @@ section{scroll-margin-top:84px}
           <img id="adminImgPreview" class="admin-imgprev" alt="معاينة صورة المنتج">
           <button type="button" class="closebtn" id="adminImgClear" style="display:none">حذف الصورة</button>
         </div>
+        <div class="img-hint">📐 مقاس صورة الصنف مربع 1:1 — أي صورة ترفعها بتتقص وتتظبط تلقائيًا على المقاس ده.</div>
         <select id="adminSauce">
           <option value="">بدون صوص</option>
           <option value="bags">صوص أكياس</option>
@@ -480,12 +496,17 @@ section{scroll-margin-top:84px}
           <button class="closebtn" id="adminNew">صنف جديد</button>
         </div>
       </div>
+      <input id="adminSearch" class="admin-search" type="search" placeholder="🔍 ابحث عن صنف للتعديل… مثال: جمبري">
       <div class="admin-grid" id="adminList"></div>
+      </div>
+      <div class="panel-page" id="pageTools" style="display:none">
+      <p class="admin-note">أدوات النسخ الاحتياطي: صدّر نسخة من المنيو قبل أي تعديل كبير، واستوردها لو حبيت ترجع لها.</p>
       <div class="admin-tools">
         <button id="adminExport">تصدير المنيو</button>
         <label for="adminImport">استيراد منيو</label>
         <input id="adminImport" type="file" accept="application/json" style="display:none">
         <button id="adminReset">استرجاع الأصلي</button>
+      </div>
       </div>
     </div>
     <div style="display:flex;gap:10px;margin-top:14px">
@@ -754,12 +775,23 @@ let adminImgData="";
 function setAdminImg(v){adminImgData=v||"";const pv=$("adminImgPreview");if(adminImgData){pv.src=adminImgData;pv.style.display="block";$("adminImgClear").style.display="inline-block"}else{pv.removeAttribute("src");pv.style.display="none";$("adminImgClear").style.display="none"}}
 $("adminImgUrl").addEventListener("input",e=>setAdminImg(e.target.value.trim()));
 $("adminImgClear").onclick=()=>{$("adminImgUrl").value="";$("adminImgFile").value="";setAdminImg("")};
-$("adminImgFile").addEventListener("change",e=>{
-  const f=e.target.files[0];if(!f)return;
+function cropImageFile(f,tw,th,q,cb){
   const url=URL.createObjectURL(f);const im=new Image();
-  im.onload=()=>{const max=420;const sc=Math.min(1,max/Math.max(im.width,im.height));const cv=document.createElement("canvas");cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(url);$("adminImgUrl").value="";setAdminImg(cv.toDataURL("image/jpeg",.72));toast("تم تجهيز الصورة — اضغط حفظ الصنف")};
+  im.onload=()=>{
+    const target=tw/th;let sw=im.width,sh=im.height,sx=0,sy=0;
+    if(sw/sh>target){const nw=Math.round(sh*target);sx=Math.round((sw-nw)/2);sw=nw}
+    else{const nh=Math.round(sw/target);sy=Math.round((sh-nh)/2);sh=nh}
+    const ow=Math.min(tw,sw),oh=Math.round(ow/target);
+    const cv=document.createElement("canvas");cv.width=ow;cv.height=oh;
+    cv.getContext("2d").drawImage(im,sx,sy,sw,sh,0,0,ow,oh);
+    URL.revokeObjectURL(url);cb(cv.toDataURL("image/jpeg",q));
+  };
   im.onerror=()=>{URL.revokeObjectURL(url);toast("تعذر قراءة الصورة")};
   im.src=url;
+}
+$("adminImgFile").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;
+  cropImageFile(f,720,720,.78,data=>{$("adminImgUrl").value="";setAdminImg(data);toast("تم تجهيز الصورة على مقاس الصنف — اضغط حفظ الصنف")});
 });
 function saveMenu(){try{localStorage.setItem(MENU_KEY,JSON.stringify(MENU))}catch(e){toast("مساحة الحفظ ممتلئة — جرّب صورة أصغر أو صدّر المنيو");return}saveOffersLocal();rebuildAll();pruneCart();saveCart();renderCats();renderOffers();renderMenu();renderAdmin();try{localStorage.setItem("amu_pending_publish","1")}catch(e){}if(panelUnlocked)publishOnline(false)}
 function adminCatOptions(){
@@ -769,9 +801,9 @@ function clearAdminForm(){adminEdit=null;$("adminName").value="";$("adminDesc").
 let offerEditId=null,offerImgData="",offerImgCleared=false;
 function showOfferPreview(src){const pv=$("offerImgPreview");if(src){pv.src=src;pv.style.display="block";$("offerImgClear").style.display="inline-block"}else{pv.removeAttribute("src");pv.style.display="none";$("offerImgClear").style.display="none"}}
 function clearOfferForm(){offerEditId=null;offerImgData="";offerImgCleared=false;$("offerTitle").value="";$("offerDesc").value="";$("offerPrice").value="";$("offerImgFile").value="";showOfferPreview("");$("offerSave").textContent="إضافة عرض"}
-function renderAdminOffers(){const box=$("offerList");if(!box)return;box.innerHTML=OFFERS.length?OFFERS.map(o=>{const img=offerImg(o);return `<div class="offer-row"><div style="display:flex;gap:10px;align-items:center">${img?`<img class="offer-thumb" src="${escOffer(img)}" alt="">`:""}<div><b>${escOffer(o.title)}</b><div style="font-size:13px;color:var(--muted)">${o.price==null?"بدون سعر":Number(o.price)+" ريال"}</div></div></div><div class="admin-actions"><button data-oedit="${escOffer(o.id)}">تعديل</button><button class="danger" data-odel="${escOffer(o.id)}">حذف</button></div></div>`}).join(""):`<div style="font-size:14px;color:var(--muted);margin-top:8px">لا توجد عروض بعد.</div>`;document.querySelectorAll("[data-oedit]").forEach(b=>b.onclick=()=>{const o=OFFERS.find(x=>x.id===b.dataset.oedit);if(!o)return;offerEditId=o.id;offerImgData="";offerImgCleared=false;$("offerTitle").value=o.title;$("offerDesc").value=o.desc||"";$("offerPrice").value=o.price==null?"":o.price;$("offerImgFile").value="";showOfferPreview(offerImg(o));$("offerSave").textContent="حفظ العرض";$("offerTitle").focus()});document.querySelectorAll("[data-odel]").forEach(b=>b.onclick=()=>{const o=OFFERS.find(x=>x.id===b.dataset.odel);if(!o||!confirm("حذف عرض: "+o.title+"؟"))return;if(o.imgKey)delete OFFER_IMAGES[o.imgKey];OFFERS=OFFERS.filter(x=>x.id!==o.id);clearOfferForm();saveMenu();toast("تم حذف العرض")})}
+function renderAdminOffers(){const box=$("offerList");if(!box)return;box.innerHTML=OFFERS.length?OFFERS.map(o=>{const img=offerImg(o);return `<div class="offer-row"><div style="display:flex;gap:10px;align-items:center">${img?`<img class="offer-thumb" src="${escOffer(img)}" alt="">`:""}<div><b>${escOffer(o.title)}</b><div style="font-size:13px;color:var(--muted)">${o.price==null?"بدون سعر":Number(o.price)+" ريال"}</div></div></div><div class="admin-actions"><button data-oedit="${escOffer(o.id)}">تعديل</button><button class="danger" data-odel="${escOffer(o.id)}">حذف</button></div></div>`}).join(""):`<div style="font-size:14px;color:var(--muted);margin-top:8px">لا توجد عروض بعد.</div>`;document.querySelectorAll("[data-oedit]").forEach(b=>b.onclick=()=>{const o=OFFERS.find(x=>x.id===b.dataset.oedit);if(!o)return;offerEditId=o.id;offerImgData="";offerImgCleared=false;$("offerTitle").value=o.title;$("offerDesc").value=o.desc||"";$("offerPrice").value=o.price==null?"":o.price;$("offerImgFile").value="";showOfferPreview(offerImg(o));$("offerSave").textContent="حفظ العرض";$("offerTitle").scrollIntoView({behavior:"smooth",block:"center"});$("offerTitle").focus()});document.querySelectorAll("[data-odel]").forEach(b=>b.onclick=()=>{const o=OFFERS.find(x=>x.id===b.dataset.odel);if(!o||!confirm("حذف عرض: "+o.title+"؟"))return;if(o.imgKey)delete OFFER_IMAGES[o.imgKey];OFFERS=OFFERS.filter(x=>x.id!==o.id);clearOfferForm();saveMenu();toast("تم حذف العرض")})}
 $("offerImgClear").onclick=()=>{$("offerImgFile").value="";offerImgData="";offerImgCleared=true;showOfferPreview("")};
-$("offerImgFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);const im=new Image();im.onload=()=>{const max=760;const sc=Math.min(1,max/Math.max(im.width,im.height));const cv=document.createElement("canvas");cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(url);offerImgData=cv.toDataURL("image/jpeg",.8);offerImgCleared=false;showOfferPreview(offerImgData)};im.onerror=()=>{URL.revokeObjectURL(url);toast("تعذر قراءة الصورة")};im.src=url});
+$("offerImgFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;cropImageFile(f,800,1000,.82,data=>{offerImgData=data;offerImgCleared=false;showOfferPreview(offerImgData);toast("تم تجهيز صورة العرض على مقاس 4:5")})});
 $("offerNew").onclick=()=>clearOfferForm();
 $("offerSave").onclick=()=>{const title=$("offerTitle").value.trim();if(!title){toast("اكتب عنوان العرض");return}const pv=$("offerPrice").value.trim();const price=pv===""?null:Number(pv);if(pv!==""&&(!isFinite(price)||price<0)){toast("سعر العرض غير صحيح");return}const id=offerEditId||("offer-"+Date.now().toString(36));const old=OFFERS.find(x=>x.id===id);let imgKey=old?old.imgKey||"":"",imgUrl=old?old.imgUrl||"":"";if(offerImgData){imgKey=offerImgKey(id);OFFER_IMAGES[imgKey]=offerImgData;imgUrl=""}else if(offerImgCleared){if(imgKey)delete OFFER_IMAGES[imgKey];imgKey="";imgUrl=""}const o={id,title,desc:$("offerDesc").value.trim(),price,imgKey,imgUrl};if(old)OFFERS=OFFERS.map(x=>x.id===id?o:x);else OFFERS.unshift(o);clearOfferForm();saveMenu();toast("تم حفظ العرض")};
 function renderAdmin(){
@@ -780,13 +812,14 @@ function renderAdmin(){
   document.querySelectorAll("[data-aedit]").forEach(b=>b.onclick=()=>{
     const[cid,idx]=b.dataset.aedit.split(":");const s=MENU.find(x=>x.id===cid);const it=s.items[+idx];adminEdit={cid,idx:+idx};
     $("adminCat").value=cid;$("adminName").value=it.n;$("adminImgUrl").value=(it.img&&it.img.startsWith("http"))?it.img:"";setAdminImg(it.img||"");$("adminDesc").value=it.d||"";$("adminPrice").value=it.p===null?"":it.p;$("adminCal").value=it.c||"";$("adminSauce").value=it.sauce||"";$("adminToday").checked=it.p===null;$("adminHot").checked=!!it.hot;
-    $("adminName").focus();
+    $("adminName").scrollIntoView({behavior:"smooth",block:"center"});$("adminName").focus();
   });
   document.querySelectorAll("[data-adel]").forEach(b=>b.onclick=()=>{
     const[cid,idx]=b.dataset.adel.split(":");const s=MENU.find(x=>x.id===cid);const it=s.items[+idx];
     if(!confirm("حذف صنف: "+it.n+"؟"))return;
     s.items.splice(+idx,1);clearAdminForm();saveMenu();toast("تم حذف الصنف");
   });
+  applyAdminFilter();
 }
 $("openAdmin").onclick=()=>{$("adminOverlay").classList.add("open")};
 $("adminLoginBtn").onclick=async()=>{
@@ -795,6 +828,19 @@ $("adminLoginBtn").onclick=async()=>{
   $("adminLogin").style.display="none";$("adminPanel").style.display="block";renderAdmin();updateAdminAuthUI();
   ensureAnon().then(()=>{let pend=false;try{pend=localStorage.getItem("amu_pending_publish")==="1"}catch(e){}if(pend)publishOnline(false)});
 };
+document.querySelectorAll("[data-ptab]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("[data-ptab]").forEach(x=>x.classList.toggle("on",x===b));
+  ["Offers","Items","Tools"].forEach(k=>$("page"+k).style.display=(b.dataset.ptab===k)?"block":"none");
+});
+function applyAdminFilter(){
+  const q=($("adminSearch").value||"").trim();
+  document.querySelectorAll("#adminList > div").forEach(sec=>{
+    let any=false;
+    sec.querySelectorAll(".admin-row").forEach(r=>{const vis=!q||r.textContent.includes(q);r.style.display=vis?"grid":"none";if(vis)any=true});
+    sec.style.display=any?"block":"none";
+  });
+}
+$("adminSearch").addEventListener("input",applyAdminFilter);
 $("adminNew").onclick=clearAdminForm;
 $("adminPublish").onclick=()=>{publishOnline(false)};
 $("adminSave").onclick=()=>{
