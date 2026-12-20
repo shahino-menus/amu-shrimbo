@@ -48,28 +48,9 @@ footer{margin-top:44px;color:#a9c2e8;font-size:16px;line-height:1.9;border-top:1
     <a class="btn btn-ghost" href="https://maps.app.goo.gl/Qgx4b9ssxJcBoy8R9?g_st=ac">📍 موقعنا على الخريطة</a>
     <a class="btn btn-ghost" href="tel:+966594030858">📞 اتصال بالمطعم</a>
   </div>
-  <h2>أشهر أطباقنا</h2>
-  <div class="grid">
-    <div class="card"><img data-dish="كيس مكس" src="assets/food.jpg" alt="كيس مكس"><div class="nm">كيس مكس</div><div class="pr">134 ريال</div></div>
-    <div class="card"><img data-dish="صينية عمو شريمبو" src="assets/food.jpg" alt="صينية عمو شريمبو"><div class="nm">صينية عمو شريمبو</div><div class="pr">130 ريال</div></div>
-    <div class="card"><img data-dish="ديناميت شريمبو" src="assets/food.jpg" alt="ديناميت شريمبو"><div class="nm">ديناميت شريمبو</div><div class="pr">26 ريال</div></div>
-    <div class="card"><img data-dish="طاجن سمك فيليه" src="assets/food.jpg" alt="طاجن سمك فيليه"><div class="nm">طاجن سمك فيليه</div><div class="pr">25 ريال</div></div>
-  </div>
-  <a class="btn btn-gold menu-btn" href="https://amushrimbo.com/">تصفح المنيو كامل</a>
   <footer>عمو شريمبو — خميس مشيط، حي شباعة، شارع أبو بكر الصديق<br>للطلب والاستفسار: <a href="tel:+966594030858" style="color:#ffc21c;text-decoration:none;font-weight:700">0594030858</a></footer>
 </div>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
-try{
-  firebase.initializeApp({apiKey:"AIzaSyAVAislyGdJLn1jeRHjZ6UZAoQdIj0-VfU",authDomain:"amu-shrimbo.firebaseapp.com",projectId:"amu-shrimbo",storageBucket:"amu-shrimbo.firebasestorage.app",messagingSenderId:"751293590743",appId:"1:751293590743:web:f8e528885fbb3108451492"});
-  var db=firebase.firestore();
-  document.querySelectorAll('img[data-dish]').forEach(function(img){
-    db.collection('menuImages').doc(encodeURIComponent(img.getAttribute('data-dish'))).get().then(function(s){
-      var v=s.exists?s.data():null; if(v&&v.img) img.src=v.img;
-    }).catch(function(){});
-  });
-}catch(e){}
 (function(){if(location.protocol.indexOf('http')!==0)return;var K='shahino-vc-amu-shrimbo-landing',c=false;try{c=localStorage.getItem(K)==='1'}catch(e){}fetch('https://countapi.mileshilliard.com/api/v1/'+(c?'get':'hit')+'/shahino-apps-2026-amu-shrimbo-landing').then(function(r){return r.json()}).then(function(){try{localStorage.setItem(K,'1')}catch(e){}}).catch(function(){});})();
 </script>
 </body>
