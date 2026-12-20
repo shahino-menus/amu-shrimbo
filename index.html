@@ -666,7 +666,7 @@ function cardHTML(it){
   if(q){action=`<div class="qty"><button data-dec="${it.n}">−</button><b>${q}</b><button data-add="${it.n}">+</button></div>`}
   else if(it.sauce){action=`<button class="addbtn" data-add="${it.n}">خيارات</button>`}
   else{action=`<button class="addbtn" data-add="${it.n}">+ إضافة</button>`}
-  const imgBox=`<div class="card-imgwrap"><span>🦐</span>${it.img?`<img src="${it.img}" alt="${it.n}" loading="lazy" onerror="this.remove()">`:""}</div>`;
+  const imgBox=`<div class="card-imgwrap">${it.img?`<img src="${it.img}" alt="${it.n}" loading="lazy" onerror="this.remove()">`:""}</div>`;
   return `<article class="card" data-name="${it.n}">${it.hot?`<span class="best-badge">الأكثر مبيعًا ⭐</span>`:""}${imgBox}<div class="card-text"><h3>${it.n}</h3>${it.d?`<p>${it.d}</p>`:""}<div class="meta">${cal}${hot}</div></div><div class="card-actions">${price}${action}${it.sauce?`<div class="sauce-note">اختر الصوص</div>`:""}</div></article>`;
 }
 const BEST_FALLBACK=["كيس مكس","صينية عمو شريمبو","ديناميت شريمبو","طاجن سمك فيليه"];
