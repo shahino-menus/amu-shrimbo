@@ -6,7 +6,24 @@
 <title>عمو شريمبو | Amu Shrimbo — الطعم اللي يظبط المزاج</title>
 <meta name="description" content="منيو مطعم عمو شريمبو للمأكولات البحرية في خميس مشيط — صواني، أكياس سي فود، طواجن، باستا وشوربات. اطلب عبر واتساب 0594030858">
 <meta name="theme-color" content="#012964">
-<link rel="manifest" href="manifest.json">
+<meta name="application-name" content="عمو شريمبو">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="عمو شريمبو">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="عمو شريمبو">
+<meta property="og:title" content="عمو شريمبو | Amu Shrimbo — الطعم اللي يظبط المزاج">
+<meta property="og:description" content="منيو مطعم عمو شريمبو للمأكولات البحرية في خميس مشيط — صواني، أكياس سي فود، طواجن، باستا وشوربات. اطلب عبر واتساب 0594030858">
+<meta property="og:url" content="https://amushrimbo.com/">
+<meta property="og:image" content="https://amushrimbo.com/assets/icon-512.png">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="عمو شريمبو | Amu Shrimbo — الطعم اللي يظبط المزاج">
+<meta name="twitter:description" content="منيو مطعم عمو شريمبو للمأكولات البحرية في خميس مشيط — صواني، أكياس سي فود، طواجن، باستا وشوربات. اطلب عبر واتساب 0594030858">
+<meta name="twitter:image" content="https://amushrimbo.com/assets/icon-512.png">
+<link rel="canonical" href="https://amushrimbo.com/">
+<link rel="manifest" href="manifest.json?v=47">
 <link rel="icon" href="assets/icon-192.png?v=12">
 <link rel="apple-touch-icon" href="assets/icon-180.png?v=12">
 <style>
@@ -345,6 +362,16 @@ body{background:linear-gradient(180deg,#012964,#001c4b);color:#fff;font-size:17p
 .admin-search{font-size:16px}
 .admin-form input,.admin-form textarea,.admin-form select{font-size:16px}
 .sendrow{background:#012964!important}
+/* ---------- PWA install banner ---------- */
+.pwa-install{position:fixed;inset-inline:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:84;max-width:520px;margin:0 auto;background:rgba(1,41,100,.98);border:1.5px solid rgba(245,197,24,.65);border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.5);padding:12px 14px;display:none;align-items:center;gap:12px;color:#eef4fb}
+.pwa-install.show{display:flex}
+.pwa-install img{width:48px;height:48px;border-radius:12px;background:#fff;padding:3px;object-fit:contain;flex:0 0 auto}
+.pwa-install .pi-text{flex:1;min-width:0}
+.pwa-install .pi-text b{display:block;color:#fff;font-size:15.5px}
+.pwa-install .pi-text span{display:block;color:#dbeafe;font-size:13px;line-height:1.7;margin-top:2px}
+.pwa-install .pi-action{flex:0 0 auto;border:none;cursor:pointer;border-radius:999px;padding:11px 18px;background:linear-gradient(180deg,#ffc21c,#f5a800);color:#3a2703;font-weight:900;font-size:14.5px;font-family:inherit}
+.pwa-install .pi-close{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,194,28,.6);background:transparent;color:#ffc21c;font-size:15px;cursor:pointer;font-family:inherit}
+@media(min-width:900px){.pwa-install{bottom:18px}}
 </style>
 </head>
 <body id="top">
@@ -444,6 +471,12 @@ body{background:linear-gradient(180deg,#012964,#001c4b);color:#fff;font-size:17p
   </div>
 </footer>
 
+<div class="pwa-install" id="pwaInstall" role="dialog" aria-label="تثبيت تطبيق عمو شريمبو">
+  <img src="assets/icon-192.png" alt="أيقونة عمو شريمبو">
+  <div class="pi-text"><b>ثبّت تطبيق عمو شريمبو</b><span id="pwaInstallText">وصول أسرع للمنيو والطلب من شاشتك الرئيسية.</span></div>
+  <button class="pi-action" id="pwaInstallAction" type="button">تثبيت</button>
+  <button class="pi-close" id="pwaInstallClose" type="button" aria-label="إغلاق">✕</button>
+</div>
 <div class="cartbar" id="cartbar" style="display:none"><button id="openCart"></button></div>
 <div class="bottom-actions"><a class="bottom-wa" href="https://wa.me/966594030858?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B9%D9%85%D9%88%20%D8%B4%D8%B1%D9%8A%D9%85%D8%A8%D9%88" target="_blank" rel="noopener">طلب عبر واتساب</a><a class="bottom-call" href="tel:+966594030858">مكالمة هاتفية</a></div>
 
@@ -934,9 +967,72 @@ $("adminImport").addEventListener("change",e=>{
   f.text().then(t=>{const data=JSON.parse(t);if(!validMenu(data))throw new Error("bad");MENU=data;clearAdminForm();saveMenu();toast("تم استيراد المنيو")}).catch(()=>toast("ملف المنيو غير صالح"));
 });
 let deferredInstall=null;
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").style.display="inline-block"});
-$("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").style.display="none"}};
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+(function(){
+  var DISMISS_KEY="amu-shrimbo-install-dismissed";
+  var banner=document.getElementById("pwaInstall");
+  var bannerText=document.getElementById("pwaInstallText");
+  var bannerAction=document.getElementById("pwaInstallAction");
+  var bannerClose=document.getElementById("pwaInstallClose");
+  var installBtn=document.getElementById("installBtn");
+  function isStandalone(){return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true}
+  function isDismissed(){try{return localStorage.getItem(DISMISS_KEY)==="1"}catch(e){return false}}
+  function setDismissed(){try{localStorage.setItem(DISMISS_KEY,"1")}catch(e){}}
+  function hideBanner(){if(banner)banner.classList.remove("show")}
+  function showBanner(){if(banner&&!isStandalone()&&!isDismissed())banner.classList.add("show")}
+  var ua=navigator.userAgent||"";
+  var isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  async function promptInstall(){
+    if(!deferredInstall)return;
+    deferredInstall.prompt();
+    try{await deferredInstall.userChoice}catch(e){}
+    deferredInstall=null;
+    if(installBtn)installBtn.style.display="none";
+    hideBanner();
+  }
+  window.addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault();
+    deferredInstall=e;
+    if(isStandalone())return;
+    if(installBtn)installBtn.style.display="inline-block";
+    showBanner();
+  });
+  if(installBtn)installBtn.onclick=promptInstall;
+  if(bannerAction)bannerAction.onclick=function(){
+    if(deferredInstall){promptInstall()}
+    else{setDismissed();hideBanner()}
+  };
+  if(bannerClose)bannerClose.onclick=function(){setDismissed();hideBanner()};
+  window.addEventListener("appinstalled",function(){
+    deferredInstall=null;
+    if(installBtn)installBtn.style.display="none";
+    hideBanner();
+  });
+  // iOS لا يدعم beforeinstallprompt: إرشاد يدوي
+  if(isIOS&&!isStandalone()&&!isDismissed()){
+    if(bannerText)bannerText.textContent="للتثبيت: اضغط زر المشاركة في المتصفح، ثم اختر «إضافة إلى الشاشة الرئيسية».";
+    if(bannerAction)bannerAction.textContent="فهمت";
+    setTimeout(showBanner,1200);
+  }
+  if("serviceWorker" in navigator){
+    var hadController=!!navigator.serviceWorker.controller;
+    var reloading=false;
+    navigator.serviceWorker.addEventListener("controllerchange",function(){
+      // أول تثبيت على الإطلاق لا يحتاج إعادة تحميل؛ التحديثات فقط
+      if(!hadController){hadController=true;return}
+      if(reloading)return;
+      reloading=true;
+      window.location.reload();
+    });
+    navigator.serviceWorker.register("sw.js").then(function(reg){
+      function checkUpdate(){reg.update().catch(function(){})}
+      checkUpdate();
+      setInterval(checkUpdate,60*60*1000);
+      document.addEventListener("visibilitychange",function(){
+        if(document.visibilityState==="visible")checkUpdate();
+      });
+    }).catch(function(){});
+  }
+})();
 renderCats();renderOffers();renderMenu();loadOnline();
 </script>
 <div id="imgFull"><button onclick="document.getElementById('imgFull').style.display='none'">×</button><img alt="صورة الصنف"></div>

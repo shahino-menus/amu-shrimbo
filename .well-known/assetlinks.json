@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.amushrimbo.app",
+      "sha256_cert_fingerprints": [
+        "C6:28:AE:36:D8:CF:27:B6:E0:22:68:16:B7:93:DC:93:9C:97:EF:83:5E:73:B5:99:A6:98:3F:C4:14:CE:23:6B"
+      ]
+    }
+  }
+]

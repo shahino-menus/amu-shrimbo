@@ -1,1 +1,68 @@
-{"background_color":"#012964","description":"منيو مطعم عمو شريمبو للمأكولات البحرية — خميس مشيط. اطلب عبر واتساب 0594030858","dir":"rtl","display":"standalone","icons":[{"sizes":"192x192","src":"assets/icon-192.png?v=2","type":"image/png"},{"sizes":"512x512","src":"assets/icon-512.png?v=2","type":"image/png"}],"lang":"ar","name":"عمو شريمبو | Amu Shrimbo","scope":".","short_name":"عمو شريمبو","start_url":".","theme_color":"#012964"}
+{
+ "background_color": "#012964",
+ "categories": [
+  "food"
+ ],
+ "description": "منيو مطعم عمو شريمبو للمأكولات البحرية — خميس مشيط. اطلب عبر واتساب 0594030858",
+ "dir": "rtl",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "icons": [
+  {
+   "purpose": "any",
+   "sizes": "192x192",
+   "src": "assets/icon-192.png",
+   "type": "image/png"
+  },
+  {
+   "purpose": "any",
+   "sizes": "512x512",
+   "src": "assets/icon-512.png",
+   "type": "image/png"
+  },
+  {
+   "purpose": "maskable",
+   "sizes": "512x512",
+   "src": "assets/icon-maskable-512.svg",
+   "type": "image/svg+xml"
+  }
+ ],
+ "id": "./",
+ "lang": "ar",
+ "name": "عمو شريمبو",
+ "scope": "./",
+ "short_name": "عمو شريمبو",
+ "shortcuts": [
+  {
+   "description": "افتح منيو عمو شريمبو مباشرة",
+   "icons": [
+    {
+     "sizes": "192x192",
+     "src": "assets/icon-192.png",
+     "type": "image/png"
+    }
+   ],
+   "name": "تصفح المنيو",
+   "short_name": "المنيو",
+   "url": "./#menuSec"
+  },
+  {
+   "description": "بيانات التواصل والطلب عبر واتساب",
+   "icons": [
+    {
+     "sizes": "192x192",
+     "src": "assets/icon-192.png",
+     "type": "image/png"
+    }
+   ],
+   "name": "اطلب / اتصل بنا",
+   "short_name": "اطلب",
+   "url": "./#contact"
+  }
+ ],
+ "start_url": "./",
+ "theme_color": "#012964"
+}
