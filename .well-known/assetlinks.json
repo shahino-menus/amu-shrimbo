@@ -7,7 +7,8 @@
       "namespace": "android_app",
       "package_name": "com.amushrimbo.app",
       "sha256_cert_fingerprints": [
-        "C6:28:AE:36:D8:CF:27:B6:E0:22:68:16:B7:93:DC:93:9C:97:EF:83:5E:73:B5:99:A6:98:3F:C4:14:CE:23:6B"
+        "C6:28:AE:36:D8:CF:27:B6:E0:22:68:16:B7:93:DC:93:9C:97:EF:83:5E:73:B5:99:A6:98:3F:C4:14:CE:23:6B",
+        "8F:AF:90:DA:CA:45:50:21:45:A1:06:5B:C3:D0:8C:35:65:F9:3D:2D:A8:9D:E5:1A:D7:51:79:97:EB:BC:C1:B8"
       ]
     }
   }
