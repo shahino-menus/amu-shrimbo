@@ -26,14 +26,14 @@
   {
    "purpose": "maskable",
    "sizes": "512x512",
-   "src": "assets/icon-maskable-512.svg",
-   "type": "image/svg+xml"
+   "src": "assets/icon-maskable-512.png",
+   "type": "image/png"
   }
  ],
- "id": "./",
+ "id": "/",
  "lang": "ar",
  "name": "عمو شريمبو",
- "scope": "./",
+ "scope": "/",
  "short_name": "عمو شريمبو",
  "shortcuts": [
   {
@@ -47,7 +47,7 @@
    ],
    "name": "تصفح المنيو",
    "short_name": "المنيو",
-   "url": "./#menuSec"
+   "url": "/#menuSec"
   },
   {
    "description": "بيانات التواصل والطلب عبر واتساب",
@@ -60,9 +60,9 @@
    ],
    "name": "اطلب / اتصل بنا",
    "short_name": "اطلب",
-   "url": "./#contact"
+   "url": "/#contact"
   }
  ],
- "start_url": "./",
+ "start_url": "/",
  "theme_color": "#012964"
 }

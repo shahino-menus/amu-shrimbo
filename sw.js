@@ -1,10 +1,10 @@
-/* عمو شريمبو — Service Worker v47
+/* عمو شريمبو — Service Worker v48
    - الصفحات والـmanifest: network-first (مفيش كاش قديم للمنيو)
    - الأصول الثابتة (صور/أيقونات/خطوط): cache-first
    - أوفلاين: offline.html
    - طلبات Firestore/API وأي طلب خارج النطاق: لا تُخزَّن أبدًا
 */
-const CACHE = "amu-shrimbo-v47";
+const CACHE = "amu-shrimbo-v48";
 const OFFLINE_URL = "offline.html";
 const PRECACHE = [
   OFFLINE_URL,
@@ -13,7 +13,7 @@ const PRECACHE = [
   "assets/food.jpg?v=12",
   "assets/icon-192.png",
   "assets/icon-512.png",
-  "assets/icon-maskable-512.svg",
+  "assets/icon-maskable-512.png",
   "assets/icon-180.png"
 ];
 
@@ -78,7 +78,9 @@ self.addEventListener("fetch", (event) => {
   if (isDocumentRequest(request, url)) {
     event.respondWith((async () => {
       try {
-        const preload = event.preloadResponse ? await event.preloadResponse : null;
+        // فشل الـpreload وحده لا يعني انقطاع النت: جرّب الشبكة بعده قبل صفحة الأوفلاين
+        let preload = null;
+        try { preload = event.preloadResponse ? await event.preloadResponse : null; } catch (e) { preload = null; }
         if (preload) return preload;
         return await fetch(request);
       } catch (err) {

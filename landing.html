@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>عمو شريمبو | Amu Shrimbo — الطعم اللي يظبط المزاج</title>
 <meta name="description" content="عمو شريمبو — مطعم مأكولات بحرية في خميس مشيط، حي شباعة، شارع أبو بكر الصديق. تصفح المنيو واطلب واتساب.">
-<link rel="icon" href="assets/logo.png">
+<meta name="theme-color" content="#012964">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="عمو شريمبو">
+<link rel="manifest" href="manifest.json?v=48">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -51,6 +57,7 @@ footer{margin-top:44px;color:#a9c2e8;font-size:16px;line-height:1.9;border-top:1
   <footer>عمو شريمبو — خميس مشيط، حي شباعة، شارع أبو بكر الصديق<br>للطلب والاستفسار: <a href="tel:+966594030858" style="color:#ffc21c;text-decoration:none;font-weight:700">0594030858</a></footer>
 </div>
 <script>
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(reg){reg.update().catch(function(){})}).catch(function(){})}
 (function(){if(location.protocol.indexOf('http')!==0)return;var K='shahino-vc-amu-shrimbo-landing',c=false;try{c=localStorage.getItem(K)==='1'}catch(e){}fetch('https://countapi.mileshilliard.com/api/v1/'+(c?'get':'hit')+'/shahino-apps-2026-amu-shrimbo-landing').then(function(r){return r.json()}).then(function(){try{localStorage.setItem(K,'1')}catch(e){}}).catch(function(){});})();
 </script>
 </body>
