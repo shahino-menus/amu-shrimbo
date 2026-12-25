@@ -1,10 +1,10 @@
-/* عمو شريمبو — Service Worker v48
+/* عمو شريمبو — Service Worker v49
    - الصفحات والـmanifest: network-first (مفيش كاش قديم للمنيو)
    - الأصول الثابتة (صور/أيقونات/خطوط): cache-first
    - أوفلاين: offline.html
    - طلبات Firestore/API وأي طلب خارج النطاق: لا تُخزَّن أبدًا
 */
-const CACHE = "amu-shrimbo-v48";
+const CACHE = "amu-shrimbo-v49";
 const OFFLINE_URL = "offline.html";
 const PRECACHE = [
   OFFLINE_URL,
@@ -80,7 +80,14 @@ self.addEventListener("fetch", (event) => {
       try {
         // فشل الـpreload وحده لا يعني انقطاع النت: جرّب الشبكة بعده قبل صفحة الأوفلاين
         let preload = null;
-        try { preload = event.preloadResponse ? await event.preloadResponse : null; } catch (e) { preload = null; }
+        try {
+          // مهلة للـpreload: في WebView أندرويد ممكن يعلّق من غير ما يفشل،
+          // وساعتها التنقّل كله بيقف على شاشة فاضية. بعد 2.5 ثانية نروح للشبكة.
+          preload = event.preloadResponse ? await Promise.race([
+            event.preloadResponse,
+            new Promise((resolve) => setTimeout(() => resolve(null), 2500))
+          ]) : null;
+        } catch (e) { preload = null; }
         if (preload) return preload;
         return await fetch(request);
       } catch (err) {
